@@ -1,0 +1,19 @@
+/* حديقة بني النجّار: the words keep to a right-hand column over a soft scrim; the storm, the two boys, the clear
+   disc of sky and the Prophet take the left and centre. On phones the words sit on top over a scrim, the action below. */
+.hadiqa .stage { background: #0b0e17; }
+.hadiqa .hq-col { top: 9vh; max-width: min(100%, 31rem); }
+.hadiqa .hq-col::before {
+  content: ""; position: absolute; z-index: -1; inset: -40vh -4vw -30vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(8, 10, 18, .62), rgba(8, 10, 18, .3) 60%, rgba(8, 10, 18, 0));
+}
+.hadiqa .kick { color: var(--moon, #cfd6e6); }
+.hadiqa .cap { font-size: clamp(1.15rem, 1vw + .65rem, 1.55rem); text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .85); }
+.hadiqa .qt { font-size: clamp(1.35rem, 1.5vw + .6rem, 2.15rem); max-width: 22ch; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 26px rgba(0, 0, 0, .85); }
+@media (max-width: 640px) {
+  .hadiqa .hq-col { top: 6vh; left: 0; right: 0; max-width: 100%; }
+  .hadiqa .hq-col::before { inset: -10vh 0 -14vh; background: linear-gradient(to bottom, rgba(8, 10, 18, .88) 58%, rgba(8, 10, 18, 0)); }
+  .hadiqa .cap { font-size: 1.05rem; line-height: 1.75; }
+  .hadiqa .qt { font-size: 1.25rem; }
+}
+@media (min-width: 641px) { :root:not(.fx-on) .hadiqa .ov { margin: 0 max(4vw, var(--gut-r)) 0 auto; } }
+:root:not(.fx-on) .hadiqa .hq-col::before { display: none; }

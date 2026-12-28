@@ -1,0 +1,19 @@
+/* النخلة اليابسة: the words keep to a right-hand column over a soft scrim; the water stop, the two palms and the
+   camels take the left and centre. On phones the words sit on top over a scrim, the action below. */
+.nakhla .stage { background: #1a1418; }
+.nakhla .nk-col { top: 9vh; max-width: min(100%, 31rem); }
+.nakhla .nk-col::before {
+  content: ""; position: absolute; z-index: -1; inset: -40vh -4vw -30vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(18, 12, 16, .6), rgba(18, 12, 16, .28) 60%, rgba(18, 12, 16, 0));
+}
+.nakhla .kick { color: var(--green-hi); }
+.nakhla .cap { font-size: clamp(1.15rem, 1vw + .65rem, 1.55rem); text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .85); }
+.nakhla .qt { font-size: clamp(1.35rem, 1.5vw + .6rem, 2.15rem); max-width: 22ch; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 26px rgba(0, 0, 0, .85); }
+@media (max-width: 640px) {
+  .nakhla .nk-col { top: 6vh; left: 0; right: 0; max-width: 100%; }
+  .nakhla .nk-col::before { inset: -10vh 0 -14vh; background: linear-gradient(to bottom, rgba(18, 12, 16, .86) 58%, rgba(18, 12, 16, 0)); }
+  .nakhla .cap { font-size: 1.1rem; }
+  .nakhla .qt { font-size: 1.3rem; }
+}
+@media (min-width: 641px) { :root:not(.fx-on) .nakhla .ov { margin: 0 max(4vw, var(--gut-r)) 0 auto; } }
+:root:not(.fx-on) .nakhla .nk-col::before { display: none; }
