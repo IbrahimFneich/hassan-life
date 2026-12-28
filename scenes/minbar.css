@@ -1,0 +1,23 @@
+/* المنبر: the words keep to a right-hand column over a soft scrim; the hall, the mihrab, the minbar and the people take
+   the left and centre. On phones the words sit on top over a scrim, the action below. */
+.minbar .stage { background: #070912; }
+.minbar .mb-col { top: 9vh; max-width: min(100%, 31rem); }
+.minbar .mb-col::before {
+  content: ""; position: absolute; z-index: -1; inset: -40vh -4vw -30vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(6, 8, 16, .62), rgba(6, 8, 16, .3) 60%, rgba(6, 8, 16, 0));
+}
+.minbar .kick { color: var(--green-hi); }
+.minbar .cap { font-size: clamp(1.1rem, .9vw + .65rem, 1.45rem); text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .85); }
+.minbar .cap.mb-big { font-size: clamp(1.2rem, 1.1vw + .7rem, 1.7rem); line-height: 1.9; }
+.minbar .qt { font-size: clamp(1.4rem, 1.6vw + .6rem, 2.3rem); max-width: 22ch; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 26px rgba(0, 0, 0, .85); }
+.minbar .cap + .qt { margin-top: .5em; }
+.minbar .qt.mb-weep { font-size: clamp(1.6rem, 2.2vw + .6rem, 2.9rem); max-width: 16ch; }
+@media (max-width: 640px) {
+  .minbar .mb-col { top: 6vh; left: 0; right: 0; max-width: 100%; }
+  .minbar .mb-col::before { inset: -10vh 0 -14vh; background: linear-gradient(to bottom, rgba(6, 8, 16, .88) 58%, rgba(6, 8, 16, 0)); }
+  .minbar .cap, .minbar .cap.mb-big { font-size: 1.02rem; line-height: 1.85; }
+  .minbar .qt { font-size: 1.25rem; line-height: 1.6; }
+  .minbar .qt.mb-weep { font-size: 1.6rem; }
+}
+@media (min-width: 641px) { :root:not(.fx-on) .minbar .ov { margin: 0 max(4vw, var(--gut-r)) 0 auto; } }
+:root:not(.fx-on) .minbar .mb-col::before { display: none; }

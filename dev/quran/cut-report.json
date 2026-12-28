@@ -1,0 +1,30 @@
+[
+{
+"clip": "42-23a",
+"r": "basit",
+"words": "10..25",
+"want": 20.7,
+"got": 20.42,
+"start": 13.19,
+"snap": "SE",
+"ds": -0.06,
+"de": -0.34,
+"est": "",
+"head_db": -26,
+"tail_db": -30
+},
+{
+"clip": "42-23a",
+"r": "minshawi",
+"words": "10..25",
+"want": 16.33,
+"got": 15.96,
+"start": 9.97,
+"snap": "SE",
+"ds": 0.0,
+"de": -0.37,
+"est": "",
+"head_db": -27,
+"tail_db": -29
+}
+]
