@@ -1,7 +1,9 @@
 // النفير: الكوفة، ذو قار، صفّين (al-Irshad 1:258; Nahj al-Balagha, sermon 207). Three places in one pinned film.
 // I. Kufa before dawn: the courtyard of the great mosque, the columned hall lit by its lamps; he stands on the minbar
 //    at the front of the hall (Holy.draw, who 'hasan', the straight sword at his side), Ammar and Qays beside him as
-//    faceless silhouettes; the people sit in the courtyard. He calls; they rise and go out by the east gate.
+//    faceless robed men; the people sit in the courtyard, warm from the lamps before them and cool from the sky. He
+//    calls; they rise and go out by the east gate. This close painting ("The mosque near") gives way to the far painter
+//    while the camera climbs: whole up to p .262, gone from .35.
 // II. The camera cranes up and back over the mosque and the town; the people stream through the streets and out on the
 //    road south-east along the Euphrates, into the sunrise, toward the smoke of the camp at Dhu Qar on the horizon.
 //    The dust of the march fills the frame and clears on another year and another river.
@@ -35,7 +37,7 @@
   };
   const blob = (n, col) => { const c = mk(n, n), g = c.getContext('2d'), q = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); q.addColorStop(0, rgb(col, 1)); q.addColorStop(.5, rgb(col, .45)); q.addColorStop(1, rgb(col, 0)); g.fillStyle = q; g.fillRect(0, 0, n, n); return c; };
   const hash = (n) => { const v = Math.sin(n * 91.7) * 43758.5453; return v - Math.floor(v); };
-  let DUST = null, SMOKE = null, GLOW = null, WARM = null;
+  let DUST = null, SMOKE = null, WARM = null;
 
   // ---------- the camera: position (EX, EY, EZ), pitch down (CP, SP = cos, sin), focal F, centre (CX, CY) ----------
   let CX = 0, CY = 0, F = 1, EX = 0, EY = 0, EZ = 0, CP = 1, SP = 0, YC = 1, YS = 0, PX = 0, PY = 0, PS = 0, ZC = 0;
@@ -62,7 +64,6 @@
   const MAN2 = [-.4, 0, -.3, .5, -.21, 1.0, -.26, 1.32, -.2, 1.44, -.1, 1.5, -.14, 1.58, -.13, 1.7, -.04, 1.79, .08, 1.78, .14, 1.68, .12, 1.56, .07, 1.5, .19, 1.44, .25, 1.28, .2, 1.0, .3, .5, .36, 0];
   const MANS = [-.3, 0, -.22, 1.3, -.12, 1.5, -.08, 1.76, .08, 1.76, .12, 1.5, .22, 1.3, .3, 0];
   const MANB = [-.28, 0, -.25, .5, -.22, 1.0, -.27, 1.3, -.21, 1.43, -.11, 1.49, -.12, 1.6, -.08, 1.73, 0, 1.79, .08, 1.73, .12, 1.6, .11, 1.49, .21, 1.43, .27, 1.3, .22, 1.0, .25, .5, .28, 0];
-  const SEATB = [-.42, 0, -.41, .25, -.36, .46, -.27, .58, -.17, .64, -.09, .67, -.08, .73, -.11, .78, -.12, .86, -.08, .94, 0, .97, .08, .94, .12, .86, .11, .78, .08, .73, .09, .67, .17, .64, .27, .58, .36, .46, .41, .25, .42, 0];
   const HORSE = [-1.14, 1.3, -.98, 1.5, -.3, 1.46, .42, 1.56, .66, 1.76, .9, 2.06, 1.02, 2.1, 1.3, 1.86, 1.3, 1.75, 1.16, 1.73, .96, 1.84, .82, 1.42, .78, 1.16, .2, 1.02, -.6, 1.05, -.96, 1.14, -1.04, .98, -1.2, 1.06];
   const RIDER = [-.32, 1.5, -.3, 1.9, -.22, 2.3, -.14, 2.42, -.12, 2.56, -.04, 2.68, .08, 2.64, .1, 2.5, .14, 2.4, .24, 2.26, .26, 1.9, .34, 1.5];
   const CAMEL = [-1.05, 1.36, -.95, 1.62, -.6, 1.95, -.2, 2.2, .15, 2.05, .45, 1.78, .72, 1.72, .95, 1.62, 1.18, 1.78, 1.32, 2.08, 1.42, 2.28, 1.62, 2.32, 1.72, 2.24, 1.66, 2.14, 1.46, 2.08, 1.3, 1.7, 1.08, 1.38, .85, 1.3, .3, 1.24, -.4, 1.24, -.9, 1.3];
@@ -150,6 +151,278 @@
   const KSTARS = Array.from({ length: 160 }, () => ({ x: R(), y: R() ** 1.5, r: .4 + R() * .9, a: .2 + R() * .6 }));
   const KCLOUD = Array.from({ length: 9 }, () => ({ x: R() * 1.4 - .2, y: .2 + R() * .6, rx: .14 + R() * .26, ry: .012 + R() * .02, a: .3 + R() * .45 }));
 
+  // ======================================================================================================
+  // The mosque near: the close painting of the first place, on the same measures as the far painter. The light is
+  // worked out from the lamps where they hang, once, for each side of each column; the people are painted once as
+  // tiles, one by the sky and one by the lamps, and each is laid down with his own share of the two.
+  // ======================================================================================================
+  const CEIL = 7, CR = .27, LC = [1, .6, .28], MARBLE = [.8, .74, .64], BRICK = [.62, .53, .43];
+  let sd2 = 0x5bd1e995; // its own generator: core.js's rng falls on a lattice, and the order of R's numbers must not change
+  const r2 = () => { sd2 = sd2 + 0x6d2b79f5 | 0; let q = Math.imul(sd2 ^ sd2 >>> 15, 1 | sd2); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; };
+  const tone = (x) => 255 * (1 - Math.exp(-1.15 * x));
+  const lampOn = (px, py, pz, nx, ny, nz) => { // lamplight on a surface; the last light is the one he stands in
+    let s = 0;
+    for (const l of [...LAMPS, { x: 0, y: 2.7, z: MB[1] + .3 }]) {
+      const dx = l.x - px, dy = (l.y || 5) - py, dz = l.z - pz, d2 = dx * dx + dy * dy + dz * dz, lam = ((nx * dx + ny * dy + nz * dz) / Math.sqrt(d2) + .12) / 1.12;
+      if (lam > 0) s += 1.15 * lam / (1 + d2 / 8);
+    }
+    return s;
+  };
+  const COLK = ROWS.map((z) => COLX.map((x) => { const l = lampOn(x - CR, 3, z, -1, 0, -.2), r = lampOn(x + CR, 3, z, 1, 0, -.2), far = Math.min(l, r) / Math.max(l, r), up = 1.7, dn = .25 + .5 * far; return [l * (l < r ? dn : up), lampOn(x, 3, z - CR, 0, 0, -1) * .75, r * (r <= l ? dn : up)]; }));
+  const SX = Array.from({ length: 31 }, (_, i) => -WX + i * 3), WALLK = SX.map((x) => lampOn(x, 2.6, ZQ, 0, 0, -1)), BEAMK = ROWS.map((z) => SX.map((x) => lampOn(x, 6.7, z - .25, 0, -.35, -.94))), EAVEK = SX.map((x) => lampOn(x, COLH, ZH, 0, -1, .3));
+  const lit = (alb, a, w) => rgb([0, 1, 2].map((i) => tone(alb[i] * (a[i] + LC[i] * w))));
+  const NSTAR = Array.from({ length: 420 }, () => [r2() * 1.1, r2() ** 1.2, .35 + r2() ** 3 * 1.1, .25 + r2() * .7]);
+  const MARK = Array.from({ length: 900 }, () => { const z = ZH - r2() ** 1.3 * 34; return [(r2() * 2 - 1) * 30, z, .05 + r2() ** 3 * .16]; });
+  const WORN = Array.from({ length: 34 }, () => [(r2() * 2 - 1) * 24, ZH - 1 - r2() * 20, 1 + r2() * 3.5, r2()]);
+  const ROBES = [[150, 120, 88], [104, 88, 78], [172, 150, 116], [88, 104, 122], [128, 84, 62], [138, 134, 122]];
+  const WRAPS = [[226, 214, 188], [170, 140, 104], [206, 196, 176], [218, 204, 170], [164, 112, 82], [196, 178, 146]];
+  CROWD.forEach((o) => { o.k = r2() * 6 | 0; o.f = r2() < .5; });
+  let FIRE = null, PALE = null, TILES = null, TILED = 0, LAYER = null;
+
+  // one of the people on a tile, U px to the metre, his ground point at the middle of its foot. pose: 'seat' and 'stand'
+  // from behind, 'walk0' and 'walk1' going left, 'front' towards us; lamp: as the lamps light him, else as the sky does
+  const TS = { seat: [1.04, 1.02], stand: [.9, 1.9], front: [.9, 1.9], walk0: [1.1, 1.9], walk1: [1.1, 1.9] };
+  function tile(pose, kind, U, lamp) {
+    const [tw, th] = TS[pose], cv = mk(Math.ceil(tw * U), Math.ceil(th * U)), g = cv.getContext('2d'), robe = ROBES[kind], wrap = WRAPS[kind], cloth = kind % 3 === 1;
+    g.setTransform(U, 0, 0, -U, cv.width / 2, cv.height - .02 * U);
+    const walk = pose[0] === 'w', wide = pose === 'walk0', B = new Path2D(), hd = new Path2D(), top = pose === 'seat' ? .95 : 1.8, hx = walk ? -.1 : kind * .012 - .03, hy = top - .125;
+    const tint = lamp ? [.64, .5, .36] : [.24, .31, .47], dark = (c, m) => rgb(c.map((v, i) => v * tint[i] * m));
+    if (pose === 'seat') {
+      B.moveTo(-.4, 0); B.bezierCurveTo(-.46, .1, -.36, .2, -.3, .34); B.bezierCurveTo(-.32, .54, -.22, .64, -.07, .69); B.lineTo(.07, .69);
+      B.bezierCurveTo(.22, .64, .31, .54, .29, .34); B.bezierCurveTo(.36, .2, .46, .1, .4, 0); B.quadraticCurveTo(0, -.03, -.4, 0);
+    } else if (walk) {
+      const a = wide ? .36 : .25, b = wide ? .4 : .24;
+      B.moveTo(-.14, 1.54); B.bezierCurveTo(-.27, 1.5, -.29, 1.4, -.29, 1.22); B.bezierCurveTo(-.28, .8, -a + .04, .4, -a, .03); B.quadraticCurveTo(0, wide ? .09 : 0, b, .04);
+      B.bezierCurveTo(b - .06, .5, .22, .9, .2, 1.25); B.bezierCurveTo(.2, 1.42, .12, 1.5, .02, 1.54);
+    } else {
+      B.moveTo(-.07, 1.53); B.bezierCurveTo(-.17, 1.5, -.25, 1.46, -.26, 1.34); B.bezierCurveTo(-.29, .9, -.29, .5, -.33, .02); B.quadraticCurveTo(0, -.03, .33, .02);
+      B.bezierCurveTo(.29, .5, .29, .9, .26, 1.34); B.bezierCurveTo(.25, 1.46, .17, 1.5, .07, 1.53);
+    }
+    B.closePath();
+    if (cloth) { hd.moveTo(hx - .21, top - .4); hd.bezierCurveTo(hx - .15, top - .32, hx - .13, top - .24, hx - .135, top - .14); hd.bezierCurveTo(hx - .14, top - .04, hx - .07, top, hx, top); hd.bezierCurveTo(hx + .07, top, hx + .14, top - .04, hx + .135, top - .14); hd.bezierCurveTo(hx + .13, top - .24, hx + .15, top - .32, hx + .21, top - .4); hd.quadraticCurveTo(hx + .02, top - .5, hx - .21, top - .4); } else hd.ellipse(hx, hy, .135, .1, walk ? .16 : kind * .03 - .06, 0, TAU);
+    const paint = (path, col, y0, y1, edge) => {
+      const q = g.createLinearGradient(0, y1, 0, y0);
+      q.addColorStop(0, dark(col, 1.35)); q.addColorStop(.5, dark(col, .95)); q.addColorStop(1, dark(col, .4)); g.fillStyle = q; g.fill(path);
+      // only the edges turned to the light catch it: a shade of the same shape, moved off the lit side, leaves a bright line
+      g.save(); g.clip(path);
+      const e = g.createLinearGradient(0, y1, 0, mix(y1, y0, .85)), rim = lamp ? [255, 208, 140] : [150, 172, 222], ra = lamp ? .9 : .34;
+      e.addColorStop(0, rgb(rim, ra)); e.addColorStop(.45, rgb(rim, ra * .5)); e.addColorStop(1, rgb(rim, 0));
+      const out = new Path2D(); out.rect(-3, -3, 6, 8); out.addPath(path, new DOMMatrix().translate(lamp ? 0 : .02, -edge));
+      g.shadowColor = rgb(rim, ra * .6); g.shadowBlur = .035 * U; g.fillStyle = e; g.fill(out, 'evenodd');
+      const side = g.createLinearGradient(-.4, 0, .4, 0); side.addColorStop(0, lamp ? 'rgba(20,8,4,.12)' : 'rgba(130,152,210,.16)'); side.addColorStop(.45, 'rgba(6,6,14,0)'); side.addColorStop(1, 'rgba(6,6,14,.42)');
+      g.shadowBlur = 0; g.shadowColor = 'transparent'; g.fillStyle = side; g.fillRect(-1, -1, 2, 4); g.restore();
+    };
+    const lines = (w, col, L) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); L.forEach(([a, b, c, d, e, f]) => { g.moveTo(a, b); g.quadraticCurveTo(c, d, e, f); }); g.stroke(); };
+    if (walk) { g.fillStyle = 'rgba(16,11,10,1)'; (wide ? [[-.3, .02], [.33, .05]] : [[-.12, .02], [.1, .02]]).forEach(([x, y]) => { g.beginPath(); g.ellipse(x - .03, y, .1, .035, 0, 0, TAU); g.fill(); }); }
+    const sh = pose === 'seat' ? .69 : 1.54;
+    paint(B, robe, 0, sh, .03);
+    g.save(); g.clip(B);
+    if (pose === 'front') { // the cloak hangs open over a paler robe
+      const V = new Path2D(); V.moveTo(-.05, 1.54); V.lineTo(.05, 1.54); V.quadraticCurveTo(.08, .8, .15, -.02); V.lineTo(-.15, -.02); V.quadraticCurveTo(-.08, .8, -.05, 1.54);
+      const q = g.createLinearGradient(-.15, 0, .15, 0); q.addColorStop(0, dark(wrap, .5)); q.addColorStop(.5, dark(wrap, .95)); q.addColorStop(1, dark(wrap, .5)); g.fillStyle = q; g.fill(V);
+      g.fillStyle = 'rgba(30,16,12,.7)'; g.fillRect(-.15, 1.0, .3, .05);
+    }
+    if (kind === 2 || kind === 5) { // a mantle over one shoulder
+      const M = new Path2D(); M.moveTo(-.5, sh + .05); M.lineTo(.06, sh); M.quadraticCurveTo(.16, sh * .62, .5, sh * .4); M.lineTo(.5, sh * .27); M.quadraticCurveTo(0, sh * .34, -.5, sh * .05); M.closePath();
+      g.globalAlpha = .8; paint(M, robe.map((v, i) => mix(v, wrap[i], .45)), 0, sh, .02); g.globalAlpha = 1;
+    }
+    const fold = pose === 'seat' ? [[-.14, .6, -.25, .42, -.24, .2], [-.1, .52, -.14, .3, -.32, .06], [.02 + kind * .01, .56, -.02, .26, -.16 + kind * .02, .02], [.1, .54, .12, .3, .1 + kind * .02, .02], [.16, .58, .26, .4, .24, .18], [.2, .34, .24, .16, .36, .05]] : walk ? [[-.08, 1.35, -.1, .7, -.2, 0], [.02, 1.3, .06, .7, .04, 0], [.12, 1.2, .14, .6, .22, 0]] : [[-.15, 1.2, -.16, .6, -.21, 0], [-.05, 1.0, -.05, .5, -.08, 0], [.08, 1.1, .1, .6, .11, 0], [.17, 1.2, .19, .6, .24, 0]];
+    lines(.055, 'rgba(0,0,0,.1)', fold); lines(.02, 'rgba(0,0,0,.14)', fold);
+    lines(.026, lamp ? 'rgba(255,206,140,.07)' : 'rgba(170,190,235,.04)', fold.map((f) => f.map((v, i) => (i % 2 ? v : v - .03))));
+    g.restore();
+    if (pose !== 'seat') { // the sleeves
+      const arm = (L, m) => { lines(.105, dark(robe, m), [L]); lines(.02, lamp ? 'rgba(255,200,130,.3)' : 'rgba(150,172,222,.2)', [L.map((v, i) => (i % 2 ? v + .03 : v - .03))]); };
+      if (walk) arm(wide ? [-.05, 1.36, -.12, 1.1, -.3, .98] : [-.02, 1.36, .06, 1.1, .02, .92], 1.05); else { arm([-.24, 1.33, -.31, 1.1, -.27, .84], 1); arm([.24, 1.33, .31, 1.1, .27, .84], .7); }
+      if (kind === 0 || kind === 4) lines(.03, 'rgba(14,8,8,.4)', [[-.2, 1.02, 0, .98, .2, 1.02]]);
+    }
+    if (!cloth) { // the nape under the turban, wrapped in its tail
+      const n = new Path2D(); n.moveTo(hx - .095, hy); n.lineTo(hx + .095, hy); n.quadraticCurveTo(hx + .1, hy - .16, hx + .17, hy - .25); n.lineTo(hx - .17, hy - .25); n.quadraticCurveTo(hx - .1, hy - .16, hx - .095, hy);
+      const q = g.createLinearGradient(0, hy, 0, hy - .25); q.addColorStop(0, dark(robe, .5)); q.addColorStop(.58, dark(robe, 1.15)); q.addColorStop(1, rgb(robe.map((v, i) => v * tint[i] * 1.2), 0)); g.fillStyle = q; g.fill(n);
+    }
+    paint(hd, wrap, cloth ? top - .45 : hy - .12, top, .035);
+    g.save(); g.clip(hd);
+    if (cloth) lines(.022, 'rgba(18,10,10,.55)', [[hx - .15, top - .125, hx, top - .1, hx + .15, top - .125]]);
+    else lines(.012, 'rgba(0,0,0,.3)', [.045, 0, -.045].map((y) => [hx - .15, hy + y - .03, hx, hy + y + .035, hx + .15, hy + y - .01]));
+    g.restore();
+    return cv;
+  }
+  function nearKit(D) { // the sprites and the tiles, again only when the screen's density changes
+    if (TILED === D) return; TILED = D;
+    const spr = (stops) => { const c = mk(128, 128), g = c.getContext('2d'), q = g.createRadialGradient(64, 64, 0, 64, 64, 64); stops.forEach(([o, a, v]) => q.addColorStop(o, rgb(a, v))); g.fillStyle = q; g.fillRect(0, 0, 128, 128); return c; };
+    FIRE = spr([[0, [255, 206, 138], 1], [.25, [255, 150, 62], .5], [.6, [220, 92, 32], .12], [1, [200, 70, 20], 0]]);
+    PALE = spr([[0, [255, 246, 222], 1], [.2, [255, 236, 196], .5], [.55, [240, 214, 160], .12], [1, [240, 214, 160], 0]]);
+    const two = (pose, k, U) => [tile(pose, k, U * D, false), tile(pose, k, U * D, true)];
+    TILES = { seat: [], stand: [], walk0: [], walk1: [], front: [two('front', 0, 190), two('front', 1, 190)] };
+    for (let k = 0; k < 6; k++) { TILES.seat.push(two('seat', k, 250)); ['stand', 'walk0', 'walk1'].forEach((q) => TILES[q].push(two(q, k, 150))); }
+  }
+  const put = (g, pose, k, x, y, s, a, w, flip, up = 1) => {
+    if (a <= .01) return; const [tw, th] = TS[pose], [sky, lamp] = TILES[pose][k];
+    if (flip) { g.save(); g.translate(x * 2, 0); g.scale(-1, 1); }
+    const X = x - tw * s / 2, Y = y - (th - .02) * s * up;
+    g.globalAlpha = a; g.drawImage(sky, X, Y, tw * s, th * s * up);
+    if (w > .01) { g.globalAlpha = a * w; g.drawImage(lamp, X, Y, tw * s, th * s * up); }
+    g.globalAlpha = 1; if (flip) g.restore();
+  };
+  // how much of the lamps' light reaches a man in the courtyard
+  const warmAt = (x, z) => { let k = 0; for (const lx of [-30, -18, -6, 6, 18, 30]) k += 1 / (1 + ((x - lx) ** 2 + (z - 73.6) ** 2) / 20); return k * 1.05 + .5 / (1 + (x * x + (z - 71) ** 2) / 16); };
+  function nearMan(g, o, s, rise, go, ph, a, w) { // one pose gives way to the next, so nobody jumps
+    const x = PX, y = PY, up = seg(rise, .3, .42), out = smooth(seg(go, 0, .02)), is = (k) => Math.min(1, 2 * k);
+    if (up < 1) put(g, 'seat', o.k, x, y, s, a * is(1 - up), w, o.f, mix(1, 1.3, smooth(seg(rise, 0, .42))));
+    if (up > 0 && out < 1) put(g, 'stand', o.k, x, y, s, a * is(up) * is(1 - out), w, o.f, mix(.62, 1, ease.out(seg(rise, .3, 1))));
+    if (out > 0) { const st = .5 + .5 * Math.sin(ph * .8), b = y - Math.abs(Math.cos(ph * .8)) * .03 * s; put(g, 'walk0', o.k, x, b, s, a * is(out) * is(1 - st), w); put(g, 'walk1', o.k, x, b, s, a * is(out) * is(st), w); }
+  }
+  // a round of light lying flat at height y
+  const pool = (g, img, x, y, z, r, a) => { if (a <= .01 || !pj(x, y, z + r * .8)) return; const y0 = PY; if (!pj(x, y, Math.max(EZ + .8, z - r * .8))) return; const y1 = PY; if (!pj(x, y, z)) return; const rx = r * PS, ry = Math.max(1, Math.abs(y1 - y0) / 1.6), my = (y0 + y1) / 2; g.globalAlpha = Math.min(1, a); g.drawImage(img, PX - rx, my - ry, rx * 2, ry * 2); g.globalAlpha = 1; };
+  const halo = (g, img, x, y, r, a) => { g.globalAlpha = Math.min(1, a); g.drawImage(img, x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; };
+
+  function nearSky(g, W, yH, t, starA, nk) { // the last of the night, and the first paleness in the east, to the left
+    const h = Math.max(0, yH) + 2;
+    g.fillStyle = '#dfe6f6';
+    for (const [x, y, r, a] of NSTAR) { const Y = y * yH * .92; g.globalAlpha = nk * starA * a * (.7 + .3 * Math.sin(t * 1.4 + x * 90)) * c01(1.25 - y); g.beginPath(); g.arc(x * W, Y, r, 0, TAU); g.fill(); }
+    g.globalAlpha = nk * c01(starA * 2);
+    pj(0, ROOF + .7, ZH); const y0 = Math.min(PY + 30, yH), q = g.createRadialGradient(W * -.05, y0, 0, W * -.05, y0, W * .72);
+    q.addColorStop(0, 'rgba(176,176,204,.62)'); q.addColorStop(.3, 'rgba(122,132,180,.36)'); q.addColorStop(.65, 'rgba(70,84,140,.13)'); q.addColorStop(1, 'rgba(50,64,120,0)');
+    g.fillStyle = q; g.fillRect(0, 0, W, h); g.globalAlpha = 1;
+  }
+
+  function nearCourt(g, W, H, amb, lampI, people, nk) { // the packed earth of the courtyard, the light on it, the shadows
+    if (!poly(g, [[-WX, 0, 0], [WX, 0, 0], [WX, 0, ZH], [-WX, 0, ZH]])) return;
+    g.save(); g.clip(); g.globalAlpha = nk;
+    pj(0, 0, ZH); const y0 = PY; let q = g.createLinearGradient(0, y0, 0, Math.max(H, y0 + 1));
+    const E = [.6, .5, .4]; q.addColorStop(0, lit(E, amb, .1)); q.addColorStop(.4, lit(E, amb.map((v) => v * .9), .02)); q.addColorStop(1, lit(E, amb.map((v) => v * .62), 0));
+    g.fillStyle = q; g.fillRect(0, 0, W, H);
+    const near = nk * c01(1.6 - EY / 14);
+    for (const [x, z, r, k] of WORN) pool(g, k < .5 ? DUST : SMOKE, x, 0, z, r, .1 * near * (k < .5 ? 1 : .6));
+    g.lineCap = 'round';
+    if (near > 0) [0, 1].forEach((l) => { // pebbles and scuffs: a dark foot, a lit crown
+      g.globalAlpha = near; g.strokeStyle = l ? 'rgba(200,170,140,.13)' : 'rgba(6,6,14,.4)'; g.lineWidth = l ? 1 : 1.5; g.beginPath();
+      for (const [x, z, r] of MARK) { if (!pj(x, 0, z)) continue; const w = r * PS; if (w < .7) continue; const y = PY - l * 1.6; g.moveTo(PX - w / 2, y); g.lineTo(PX + w / 2, y); } g.stroke();
+    });
+    g.globalCompositeOperation = 'lighter';
+    for (const x of [-30, -18, -6, 6, 18, 30]) { pool(g, WARM, x, 0, 69.3, 9, .6 * lampI * nk); pool(g, WARM, x * .97, 0, 63, 14, .2 * lampI * nk); }
+    pool(g, PALE, 0, 0, 69.4, 4.6, .34 * lampI * nk);
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = nk * c01(1.55 - EY / 14);
+    // the front columns stand between the lamps and the courtyard, and stripe it
+    pj(0, 0, Math.max(58.5, EZ + 1)); const y1 = Math.max(y0 + 2, Math.min(PY, H * 1.4)); q = g.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, `rgba(9,9,20,${(.24 * lampI ** 2).toFixed(3)})`); q.addColorStop(.35, `rgba(9,9,20,${(.13 * lampI ** 2).toFixed(3)})`); q.addColorStop(1, 'rgba(9,9,20,0)'); g.fillStyle = q;
+    for (const x of COLX) { const lx = Math.sign(x) * [6, 6, 18, 18, 30, 30, 30][Math.round((Math.abs(x) - 3) / 6)], d = (x - lx) / 3, e = 12; for (const w of [.3, .7, 1.1, 1.6]) if (poly(g, [[x - .3, 0, ZH], [x + .3, 0, ZH], [x + w + d * e, 0, ZH - e], [x - w + d * e, 0, ZH - e]])) g.fill(); }
+    // every man's shadow, thrown towards us by the lamps: one path, so shadows that cross do not stack
+    g.globalAlpha = nk; g.beginPath();
+    for (const { o, x, z, a, rise } of people) {
+      if (a < .5) continue; const dx = x * .3, dz = z - 74.5, l = Math.hypot(dx, dz), ux = dx / l, uz = dz / l, L = Math.min(3.4, l * mix(.2, .42, rise)) * o.hs, w = mix(.43, .3, rise), P = [];
+      for (const [u, v] of [[-.18, -.7], [-.05, -1], [.3, -.9], [1, -.55], [1.1, 0], [1, .55], [.3, .9], [-.05, 1], [-.18, .7]]) if (pj(x + ux * u * L - uz * v * w, 0, z + uz * u * L + ux * v * w)) P.push(PX, PY);
+      if (P.length === 18) { g.moveTo(P[0], P[1]); for (let i = 2; i < 18; i += 2) g.lineTo(P[i], P[i + 1]); g.closePath(); }
+    }
+    g.fillStyle = 'rgba(7,7,16,.58)'; g.fill();
+    g.restore();
+  }
+
+  function nearHall(g, W, H, t, amb, lampI, him) {
+    const cool = (z) => .22 + .78 * Math.exp(-(z - ZH) / 12), at = (z, k = 1) => amb.map((v) => v * cool(z) * k), add = (on) => { g.globalCompositeOperation = on ? 'lighter' : 'source-over'; };
+    const band = (z, y, K, alb, a, m = 1) => { pj(-WX, y, z); const x0 = PX; pj(WX, y, z); const q = g.createLinearGradient(x0, 0, PX, 0); SX.forEach((x, i) => q.addColorStop(i / 30, lit(alb, a, K[i] * lampI * m))); return q; };
+    const fk = (L) => lampI * (.88 + .12 * Math.sin(t * 7 + L.ph) * Math.sin(t * 3.1 + L.ph * 2));
+    const under = EY < CEIL; let q;
+    // the qibla wall, the mihrab, the ceiling of palm beams, the mats
+    if (poly(g, [[-WX, 0, ZQ], [WX, 0, ZQ], [WX, CEIL, ZQ], [-WX, CEIL, ZQ]])) {
+      g.fillStyle = band(ZQ, 2.6, WALLK, [.66, .55, .43], at(ZQ), 1.25); g.fill();
+      pj(0, 0, ZQ); const by = PY; pj(0, CEIL, ZQ); q = g.createLinearGradient(0, PY, 0, by); q.addColorStop(0, 'rgba(8,6,10,.72)'); q.addColorStop(.45, 'rgba(8,6,10,.1)'); q.addColorStop(1, 'rgba(8,6,10,.55)'); g.fillStyle = q; g.fill();
+    }
+    if (pj(0, 0, ZQ)) {
+      const s = PS, x = PX, y = PY, arch = (o) => { g.beginPath(); g.moveTo(x - (1.15 + o) * s, y); g.lineTo(x - (1.15 + o) * s, y - 2.7 * s); g.arc(x, y - 2.7 * s, (1.15 + o) * s, Math.PI, 0); g.lineTo(x + (1.15 + o) * s, y); g.closePath(); };
+      arch(.2); g.fillStyle = lit([.8, .68, .5], at(ZQ), .7 * lampI); g.fill(); arch(0);
+      q = g.createLinearGradient(x - 1.15 * s, 0, x + 1.15 * s, 0); q.addColorStop(0, lit([.5, .42, .34], at(ZQ), .4 * lampI)); q.addColorStop(1, lit([.5, .42, .34], at(ZQ), .08 * lampI)); g.fillStyle = q; g.fill();
+    }
+    if (poly(g, [[-WX, 0, ZH], [WX, 0, ZH], [WX, 0, ZQ], [-WX, 0, ZQ]])) {
+      pj(0, 0, ZQ); const fy = PY; pj(0, 0, ZH); q = g.createLinearGradient(0, fy, 0, PY); q.addColorStop(0, lit([.42, .26, .18], at(ZQ), .2 * lampI)); q.addColorStop(1, lit([.42, .28, .2], at(ZH), .12 * lampI)); g.fillStyle = q; g.fill();
+      g.strokeStyle = 'rgba(8,5,8,.3)'; g.lineWidth = 1; g.beginPath(); for (let z = ZH + 1.4; z < ZQ; z += 1.4) { pj(-WX, 0, z); g.moveTo(PX, PY); pj(WX, 0, z); g.lineTo(PX, PY); } g.stroke();
+    }
+    if (under && poly(g, [[-WX, CEIL, ZH - .4], [WX, CEIL, ZH - .4], [WX, CEIL, ZQ], [-WX, CEIL, ZQ]])) {
+      g.fillStyle = lit([.3, .2, .13], at(ZQ), .16 * lampI); g.fill();
+      g.strokeStyle = `rgba(190,116,58,${(.2 * lampI).toFixed(3)})`; g.lineWidth = 1.4; g.beginPath(); for (let x = -WX + .7; x < WX; x += 1.4) { pj(x, CEIL, ZH - .4); g.moveTo(PX, PY); pj(x, CEIL, ZQ); g.lineTo(PX, PY); } g.stroke();
+    }
+    add(true);
+    for (const L of LAMPS) { const f = fk(L); pool(g, WARM, L.x, 0, L.z, 4.6, .6 * f); if (under) pool(g, WARM, L.x, CEIL, L.z, 4, .16 * f); }
+    pool(g, PALE, 0, 0, 72.6, 4, .4 * lampI);
+    add(false);
+    ROWS.forEach((z, ri) => {
+      LAMPS.forEach((L) => { if (L.z > z && L.z < (ROWS[ri - 1] ?? 200)) lamp(L); });
+      if (ri === 4) pulpit();
+      row(z, ri);
+    });
+    front();
+
+    function lamp(L) { // a small glass bowl on three chains
+      if (!pj(L.x, 5.1, L.z) || PX < -4 * PS || PX > W + 4 * PS) return; const s = PS, x = PX, y = PY, f = fk(L);
+      g.strokeStyle = 'rgba(96,66,40,.75)'; g.lineWidth = Math.max(.5, .018 * s); g.beginPath(); g.moveTo(x, y - 1.9 * s); g.lineTo(x, y - .62 * s); [-.17, 0, .17].forEach((d) => { g.moveTo(x, y - .62 * s); g.lineTo(x + d * s, y - .02 * s); }); g.stroke();
+      g.fillStyle = '#5c4022'; g.beginPath(); g.ellipse(x, y, .19 * s, .13 * s, 0, 0, Math.PI); g.fill(); g.fillStyle = 'rgba(255,206,136,.9)'; g.fillRect(x - .19 * s, y - .02 * s, .38 * s, Math.max(.7, .03 * s));
+      add(true); halo(g, WARM, x, y, 4.4 * s, .13 * f); halo(g, FIRE, x, y - .08 * s, 1.25 * s, .8 * f); halo(g, PALE, x, y - .1 * s, .24 * s, f); add(false);
+    }
+    function row(z, ri) {
+      pj(0, 0, z); const yb = PY; pj(0, COLH, z); const yt = PY, v = g.createLinearGradient(0, yt, 0, yb), a = at(z), side = at(z, .55);
+      v.addColorStop(0, 'rgba(8,6,12,.55)'); v.addColorStop(.16, 'rgba(8,6,12,.05)'); v.addColorStop(.55, 'rgba(8,6,12,.1)'); v.addColorStop(1, 'rgba(8,6,12,.62)');
+      if (under && poly(g, [[-WX, COLH, z - .25], [WX, COLH, z - .25], [WX, CEIL, z - .25], [-WX, CEIL, z - .25]])) { // the beam on the column heads
+        g.fillStyle = band(z - .25, 6.7, BEAMK[ri], [.42, .3, .2], a); g.fill(); pj(0, CEIL, z - .25); const t0 = PY; pj(0, COLH, z - .25); q = g.createLinearGradient(0, t0, 0, PY); q.addColorStop(0, 'rgba(8,5,8,.55)'); q.addColorStop(.8, 'rgba(8,5,8,0)'); g.fillStyle = q; g.fill();
+        pj(-WX, COLH, z - .25); const x0 = PX, y0 = PY; pj(WX, COLH, z - .25); g.strokeStyle = `rgba(255,176,100,${(.3 * lampI).toFixed(3)})`; g.lineWidth = Math.max(1, .03 * PS); g.beginPath(); g.moveTo(x0, y0); g.lineTo(PX, PY); g.stroke();
+      }
+      COLX.forEach((x, ci) => {
+        if (!pj(x, 0, z)) return; const s = PS, w = CR * s, X = PX, y1 = PY; if (X < -3 * w || X > W + 3 * w) return; pj(x, COLH, z); const y0 = PY, [kl, km, kr] = COLK[ri][ci];
+        const L = lit(MARBLE, side, kl * lampI), M = lit(MARBLE, a, km * lampI), Rr = lit(MARBLE, side, kr * lampI);
+        g.fillStyle = 'rgba(6,5,10,.42)'; g.beginPath(); g.ellipse(X, y1, w * 2.4, Math.max(1, w * .42), 0, 0, TAU); g.fill();
+        q = g.createLinearGradient(X - w, 0, X + w, 0); q.addColorStop(0, L); q.addColorStop(.14, L); q.addColorStop(.5, M); q.addColorStop(.88, Rr); q.addColorStop(1, Rr); g.fillStyle = q;
+        g.fillRect(X - w, y0, w * 2, y1 - y0); g.fillRect(X - w * 1.5, y1 - .24 * s, w * 3, .24 * s); g.fillRect(X - w * 1.25, y1 - .36 * s, w * 2.5, .12 * s); g.fillRect(X - w * 1.6, y0, w * 3.2, .18 * s);
+        g.beginPath(); g.moveTo(X - w * 1.5, y0 + .18 * s); g.lineTo(X + w * 1.5, y0 + .18 * s); g.quadraticCurveTo(X + w * 1.05, y0 + .34 * s, X + w, y0 + .6 * s); g.lineTo(X - w, y0 + .6 * s); g.quadraticCurveTo(X - w * 1.05, y0 + .34 * s, X - w * 1.5, y0 + .18 * s); g.fill();
+        g.fillStyle = v; g.fillRect(X - w * 1.6, y0, w * 3.2, .18 * s); g.fillRect(X - w, y0 + .18 * s, w * 2, y1 - y0 - .18 * s);
+        if (s < 14) return; g.fillStyle = 'rgba(10,7,12,.3)'; const j = Math.max(.8, .022 * s); g.fillRect(X - w * 1.5, y0 + .18 * s, w * 3, j); g.fillRect(X - w, y0 + .6 * s, w * 2, j); g.globalAlpha = .5; [1.7, 3.3, 4.8].forEach((y) => g.fillRect(X - w, y1 - y * s, w * 2, j)); g.globalAlpha = 1; g.fillRect(X - w * 1.5, y1 - .24 * s, w * 3, j);
+      });
+    }
+    function pulpit() { // plain wood: three steps, rails and posts; Ammar and Qays on its two sides, and him
+      const [mx, mz] = MB, w = .58, WOOD = [.5, .32, .18], a = at(71), quad = (P, c) => { if (poly(g, P)) { g.fillStyle = c; g.fill(); } };
+      quad([[mx - 1.5, 0, mz - 3], [mx + 1.5, 0, mz - 3], [mx + .8, 0, mz + .4], [mx - .8, 0, mz + .4]], 'rgba(8,6,12,.2)');
+      COMP.forEach(([x, z], i) => { if (!pj(x, 0, z)) return; const s = PS * (i ? 1.02 : .97); g.fillStyle = 'rgba(6,5,10,.5)'; g.beginPath(); g.ellipse(PX, PY, .42 * s, .07 * s, 0, 0, TAU); g.fill(); put(g, 'front', i, PX, PY, s, 1, .82 * lampI, i === 1); });
+      if (pj(mx, MBH + 1.2, mz)) { add(true); halo(g, PALE, PX, PY, 2.6 * PS, .46 * lampI); add(false); }
+      for (let k = 2; k >= 0; k--) {
+        const y0 = MBH * k / 3, y1 = MBH * (k + 1) / 3, z0 = mz - 1.5 + k * .5, l = (.42 + .2 * k) * lampI;
+        if (EY > y1) quad([[mx - w, y1, z0], [mx + w, y1, z0], [mx + w, y1, z0 + .5], [mx - w, y1, z0 + .5]], lit(WOOD, a, l * 1.9));
+        if (poly(g, [[mx - w, y0, z0], [mx + w, y0, z0], [mx + w, y1, z0], [mx - w, y1, z0]])) { pj(mx, y1, z0); const t0 = PY; pj(mx, y0, z0); q = g.createLinearGradient(0, t0, 0, PY); q.addColorStop(0, lit(WOOD, a, l)); q.addColorStop(1, lit(WOOD, a, l * .42)); g.fillStyle = q; g.fill(); }
+        pj(mx - w, y1, z0); const x0 = PX, yy = PY; pj(mx + w, y1, z0); g.fillStyle = `rgba(255,206,136,${((.4 + .15 * k) * lampI).toFixed(3)})`; g.fillRect(x0, yy, PX - x0, Math.max(1, .03 * PS));
+        g.strokeStyle = 'rgba(20,10,8,.4)'; g.lineWidth = Math.max(.6, .012 * PS); g.beginPath(); [-.3, 0, .3].forEach((d) => { pj(mx + d, y1 - .03, z0); g.moveTo(PX, PY); pj(mx + d, y0, z0); g.lineTo(PX, PY); }); g.stroke();
+      }
+      him(g);
+      [-1, 1].forEach((d) => {
+        const x = mx + d * (w + .03), zf = mz - 1.5;
+        quad([[x, 0, zf], [x, .85, zf], [x, MBH + .75, mz + .2], [x, MBH - .1, mz + .2]], lit(WOOD, a.map((v) => v * .5), .26 * lampI));
+        if (!pj(x, .88, zf)) return; const x0 = PX, y0 = PY, s = PS; pj(x, MBH + .78, mz + .2); g.strokeStyle = `rgba(236,170,98,${(.8 * lampI).toFixed(3)})`; g.lineWidth = Math.max(1, .045 * s); g.beginPath(); g.moveTo(x0, y0); g.lineTo(PX, PY); g.stroke();
+        q = g.createLinearGradient(x0 - .07 * s, 0, x0 + .07 * s, 0); q.addColorStop(d < 0 ? 0 : 1, lit(WOOD, a, 1.2 * lampI)); q.addColorStop(d < 0 ? 1 : 0, lit(WOOD, a, .2 * lampI)); g.fillStyle = q; pj(x, 0, zf); g.fillRect(x0 - .065 * s, y0 - .12 * s, .13 * s, PY - y0 + .12 * s);
+        g.fillStyle = lit(WOOD, a, 1.5 * lampI); g.beginPath(); g.arc(x0, y0 - .17 * s, .09 * s, 0, TAU); g.fill();
+      });
+    }
+    function front() { // the eave over the front columns, the brick face of the roof, its merlons against the sky
+      const zf = ZH - .4;
+      if (EY < COLH && poly(g, [[-WX, COLH - .05, zf], [WX, COLH - .05, zf], [WX, COLH - .05, ZH + .6], [-WX, COLH - .05, ZH + .6]])) { g.fillStyle = band(ZH, COLH, EAVEK, [.42, .3, .2], at(ZH, .4), .9); g.fill(); pj(0, COLH, zf); const t0 = PY; pj(0, COLH, ZH + .6); q = g.createLinearGradient(0, t0, 0, PY); q.addColorStop(0, 'rgba(8,5,8,.6)'); q.addColorStop(1, 'rgba(8,5,8,0)'); g.fillStyle = q; g.fill(); }
+      if (EY > ROOF && poly(g, [[-WX, ROOF, zf], [WX, ROOF, zf], [WX, ROOF, ZQ], [-WX, ROOF, ZQ]])) { // the roof from above: beaten clay over the beams, paler toward the east
+        pj(-WX, ROOF, 85); const x0 = PX; pj(WX, ROOF, 85); q = g.createLinearGradient(x0, 0, PX, 0); [1.35, 1.1, .95].forEach((k, i) => q.addColorStop(i / 2, lit([.68, .57, .45], amb.map((v) => v * k), 0))); g.fillStyle = q; g.fill();
+        g.lineWidth = Math.max(1, .5 * PS); [['rgba(8,8,18,.1)', 0], ['rgba(255,214,180,.045)', .7]].forEach(([c, o]) => { g.strokeStyle = c; g.beginPath(); for (let x = -42; x <= 42; x += 6) { pj(x + o, ROOF, zf); g.moveTo(PX, PY); pj(x + o, ROOF, ZQ); g.lineTo(PX, PY); } g.stroke(); });
+        if (poly(g, [[-WX, ROOF, zf], [WX, ROOF, zf], [WX, ROOF, zf + 1.6], [-WX, ROOF, zf + 1.6]])) { g.fillStyle = 'rgba(8,8,18,.22)'; g.fill(); }
+      }
+      pj(-26, ROOF, zf); const xa = PX; pj(30, ROOF, zf); q = g.createLinearGradient(xa, 0, PX, 0); [1.75, 1.3, 1, .82, .7].forEach((k, i) => q.addColorStop(i / 4, lit(BRICK, amb.map((v) => v * k), 0)));
+      g.fillStyle = q; if (poly(g, [[-WX, COLH - .05, zf], [WX, COLH - .05, zf], [WX, ROOF, zf], [-WX, ROOF, zf]])) g.fill();
+      const M = []; for (let x = -WX + .4; x < WX - .5; x += 2.2) { if (!pj(x, ROOF, zf) || PX > W || PX < -1.2 * PS) continue; M.push(x); if (poly(g, [[x, ROOF - .01, zf], [x + 1.1, ROOF - .01, zf], [x + 1.1, ROOF + .55, zf], [x + .55, ROOF + .75, zf], [x, ROOF + .55, zf]])) g.fill(); }
+      pj(0, COLH - .05, zf); const yb = PY, s = PS; pj(0, COLH + .6, zf); const e = g.createLinearGradient(0, yb, 0, PY); e.addColorStop(0, `rgba(255,146,70,${(.34 * lampI).toFixed(3)})`); e.addColorStop(1, 'rgba(255,146,70,0)');
+      add(true); if (poly(g, [[-WX, COLH - .05, zf], [WX, COLH - .05, zf], [WX, COLH + .6, zf], [-WX, COLH + .6, zf]])) { g.fillStyle = e; g.fill(); } add(false);
+      const run = (y, col, lw) => { pj(-WX, y, zf); const x0 = PX, y0 = PY; pj(WX, y, zf); g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x0, y0); g.lineTo(PX, PY); g.stroke(); };
+      if (s > 22) { // the courses of brick, and a saw-tooth band
+        g.globalAlpha = c01((s - 22) / 20); g.strokeStyle = 'rgba(6,6,16,.26)'; g.lineWidth = Math.max(.6, .014 * s); g.beginPath();
+        const x0 = EX - CX / s - 2, x1 = EX + (W - CX) / s + 2, line = (a, b, c, d) => { pj(a, b, zf); g.moveTo(PX, PY); pj(c, d, zf); g.lineTo(PX, PY); };
+        [6.46, 6.58, 7.02, 7.14, 7.26].forEach((y, i) => { line(x0, y, x1, y); for (let x = Math.floor(x0 / .44) * .44 + (i & 1) * .22; x < x1; x += .44) line(x, y, x, Math.min(ROOF, y + .12)); });
+        M.forEach((x) => [.14, .28, .42].forEach((y, i) => { line(x, ROOF + y, x + 1.1, ROOF + y); for (let u = .22 + (i & 1) * .22; u < 1.1; u += .44) line(x + u, ROOF + y, x + u, ROOF + y + .14); }));
+        g.stroke(); g.fillStyle = 'rgba(6,6,16,.34)'; g.beginPath();
+        for (let x = Math.floor(x0 / .3) * .3; x < x1; x += .3) { pj(x, 6.74, zf); g.moveTo(PX, PY); pj(x + .15, 6.92, zf); g.lineTo(PX, PY); pj(x + .3, 6.74, zf); g.lineTo(PX, PY); } g.fill(); g.globalAlpha = 1;
+      }
+      run(6.94, 'rgba(150,166,214,.2)', Math.max(1, .03 * s)); run(6.7, 'rgba(6,6,14,.4)', Math.max(1, .035 * s)); run(COLH - .04, `rgba(255,178,104,${(.55 * lampI).toFixed(3)})`, Math.max(1, .035 * s));
+      g.strokeStyle = 'rgba(168,184,226,.28)'; g.lineWidth = Math.max(1, .035 * s); g.beginPath(); // the paling sky along their edges
+      M.forEach((x) => { pj(x, ROOF, zf); g.moveTo(PX, PY); pj(x, ROOF + .55, zf); g.lineTo(PX, PY); pj(x + .55, ROOF + .75, zf); g.lineTo(PX, PY); pj(x + 1.1, ROOF + .55, zf); g.lineTo(PX, PY); pj(x + 1.1, ROOF, zf); g.moveTo(PX, PY); pj(x + 2.2, ROOF, zf); g.lineTo(PX, PY); }); g.stroke();
+    }
+  }
+
   // light over Kufa: sky top, middle, horizon; ambient; sun elevation; lamps; stars
   const KL = [
     [-.05, [8, 12, 28], [26, 34, 62], [78, 70, 92], [.16, .18, .3], -.11, 1, .85],
@@ -172,6 +445,8 @@
     const yH = CY - F * Math.tan(pit), sunI = smooth(c01((elev + .025) / .07)), sd = [SUND[0], Math.sin(elev), SUND[2]], sun = sunAt(sd);
     const haze = mixc(mid, hor, .55), sunC = mixc([255, 150, 96], [255, 226, 176], c01(elev / .07));
     const fogOf = (zc) => Math.min(.94, 1 - Math.exp(-zc / 1500));
+    const nk = 1 - smooth(seg(p, .262, .35)), D = g.canvas.width / W; // the weight of the close painting
+    if (nk > 0) nearKit(D);
 
     // ---------- sky ----------
     let q = g.createLinearGradient(0, Math.min(0, yH - H), 0, yH);
@@ -195,6 +470,8 @@
       g.fillStyle = q; g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fill(); g.restore();
     }
     if (sun && elev > -.012) { const sr = Math.max(6, F * .009); q = g.createRadialGradient(sun[0], sun[1], 0, sun[0], sun[1], sr); q.addColorStop(0, '#fff6e2'); q.addColorStop(.8, rgb(sunC)); q.addColorStop(1, rgb(sunC, 0)); g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.beginPath(); g.arc(sun[0], sun[1], sr, 0, TAU); g.fill(); g.globalCompositeOperation = 'source-over'; }
+
+    if (nk > 0) nearSky(g, W, yH, t, starA, nk);
 
     // ---------- the land below the horizon ----------
     const gNear = mixc([46, 38, 34], [116, 94, 70], sunI * .8 + c01(p * 2) * .2), gFar = mixc(haze, gNear, .35);
@@ -246,13 +523,20 @@
       g.save(); g.translate(PX, PY); g.scale(1, .35); g.translate(-PX, -PY); g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(PX - r, PY - r, r * 2, r * 2); g.restore();
     }
 
+    // where each of the people is now: seated, rising, walking to the gate
+    const people = CROWD.map((o) => {
+      const go = ease.io(seg(p, .19 + o.d * .09, .33 + o.d * .09)), rise = seg(p, .15 + o.d * .07, .19 + o.d * .07), sway = Math.sin(t * .7 + o.ph) * .05 * (1 - rise);
+      return { o, go, rise, x: mix(o.x + sway, GATE[0] + 1.5, go), z: mix(o.z, o.gz, go), a: 1 - seg(go, .85, 1) };
+    }).filter((m) => m.go < 1);
+    if (nk > 0) nearCourt(g, W, H, amb, lampI, people, nk);
+
     // ---------- items, far to near ----------
     const items = [];
     // faces by hand: tops take the grazing sun, east faces the full low sun, faces away from it the cool sky
     const FK = { top: [1.1, .5, [1, 1, 1]], e: [.8, 1.25, [1, 1, 1]], s: [.85, .8, [1, 1, 1]], n: [.62, 0, [.86, .92, 1.16]], w: [.56, 0, [.84, .9, 1.18]] };
     const glowE = .16 * c01(p * 3) * (1 - sunI);
     const face = (alb, k, zc) => { const [ka, ks, tint] = FK[k], e = k === 'e' ? glowE : 0; return rgb(mixc([0, 1, 2].map((i) => alb[i] * 255 * (amb[i] * ka * tint[i] + ks * sunI * sunC[i] / 255 + e * [1, .7, .45][i])), haze, fogOf(zc))); };
-    const town = EY > 9;
+    const town = EY > 6.5; // the houses are still hidden behind the roof at this height, so none of them pops in
     for (const b of KB) {
       if (!b.m && !town) continue;
       const cx3 = (b.x0 + b.x1) / 2, cz3 = (b.z0 + b.z1) / 2, zc = depth(cx3, b.y1 / 2, cz3);
@@ -273,7 +557,7 @@
         if (b.m && EY > y1 && poly(g, [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]])) { g.strokeStyle = rgb(mixc([255, 230, 190], haze, fogOf(zc)), .25 + .3 * sunI); g.lineWidth = 1; g.stroke(); }
       }]);
     }
-    if (town) for (const o of KPALM) {
+    if (EY > 3) for (const o of KPALM) {
       const zc = depth(o.x, 0, o.z); if (zc < 5 || zc > 6000) continue;
       items.push([zc, () => { if (!pj(o.x, 0, o.z)) return; const hp = o.h * PS; if (hp < 1.2 || PX < -30 || PX > W + 30) return; palm(g, PX, PY, hp, o.v, rgb(mixc(mixc([30, 34, 26], [70, 64, 44], sunI * .5), haze, fogOf(zc) * .95))); }]);
     }
@@ -285,6 +569,13 @@
     // the hall: back wall, ceiling, floor, lamps and columns far to near, the minbar and him, the roof
     const zcHall = depth(0, 3, ZH + 1);
     items.push([zcHall, () => {
+      if (nk === 1) { nearHall(g, W, H, t, amb, lampI, him); return; }
+      if (nk > 0) { // the close hall on a copy of the frame so far; it is laid over the far one at its weight
+        if (!LAYER) LAYER = mk(1, 1);
+        if (LAYER.width !== g.canvas.width || LAYER.height !== g.canvas.height) { LAYER.width = g.canvas.width; LAYER.height = g.canvas.height; }
+        const l = LAYER.getContext('2d'); l.setTransform(1, 0, 0, 1, 0, 0); l.drawImage(g.canvas, 0, 0); l.setTransform(D, 0, 0, D, 0, 0);
+        nearHall(l, W, H, t, amb, lampI, him);
+      }
       const warm = [255, 176, 96], day = c01(p * 2.2 - .1), inner = mixc(mixc([22, 16, 14], [92, 76, 62], day), [120, 74, 40], lampI * .35);
       if (poly(g, [[-WX, 0, ZQ], [WX, 0, ZQ], [WX, ROOF, ZQ], [-WX, ROOF, ZQ]])) {
         pj(0, 0, ZQ); const by = PY; pj(0, COLH, ZQ);
@@ -331,6 +622,7 @@
       if (EY > ROOF && poly(g, [[-WX, ROOF, ZH - .4], [WX, ROOF, ZH - .4], [WX, ROOF, ZQ], [-WX, ROOF, ZQ]])) { g.fillStyle = face([.7, .6, .47], 'top', zcHall); g.fill(); }
       g.fillStyle = rgb(mixc(beam, [0, 0, 0], .12));
       for (let x = -WX + .4; x < WX - .5; x += 2.2) if (poly(g, [[x, ROOF, ZH - .4], [x + 1.1, ROOF, ZH - .4], [x + 1.1, ROOF + .55, ZH - .4], [x + .55, ROOF + .75, ZH - .4], [x, ROOF + .55, ZH - .4]])) g.fill();
+      if (nk > 0) { g.globalAlpha = nk; g.drawImage(LAYER, 0, 0, W, H); g.globalAlpha = 1; }
     }]);
     // the minbar of three steps rising toward the qibla, Ammar and Qays beside it, and him standing at its top
     const ann = Math.max(0, seg(p, .05, .12) - seg(p, .24, .3)), amb2 = mix(.3, .7, c01(p * 2.4));
@@ -347,27 +639,30 @@
         if (pj(mx + x, MBH / 3 + .5, mz - 1.5)) { const a = PX, b = PY; if (pj(mx + x, MBH + .75, mz + .2)) { g.strokeStyle = rgb(mixc(side, [0, 0, 0], .3)); g.lineWidth = Math.max(1, PS * .05); g.beginPath(); g.moveTo(a, b); g.lineTo(PX, PY); g.stroke(); } }
       });
       COMP.forEach(([x, z], i) => { if (!pj(x, 0, z)) return; const pa = new Path2D(); shape(pa, MANB, PX, PY, PS * (i ? 1.02 : .97), 1); g.save(); g.translate(0, -Math.min(2, PS * .02)); g.fillStyle = `rgba(255,190,120,${(.4 * lampI).toFixed(3)})`; g.fill(pa); g.restore(); g.fillStyle = rgb(mixc(mixc([18, 14, 16], [62, 52, 46], c01(p * 2)), haze, fogOf(ZC) * .5)); g.fill(pa); });
-      if (!window.Holy || !pj(mx, MBH, mz)) return;
+      him(g);
+    }
+    function him(g) {
+      if (!window.Holy || !pj(MB[0], MBH, MB[1])) return;
       const h = 1.78 * PS, a = c01((h - 6) / 10); if (a <= 0) return;
       Holy.draw(g, { who: 'hasan', pose: 'stand', x: PX, y: PY, h, t, amb: amb2, sword: true, plain: true, alpha: a, arms: ann > 0 ? [[mix(.14, .33, ease.out(ann)), mix(-.62, -.9, ease.out(ann))]] : [] });
     }
     // the courtyard: seated, rising, walking out by the east gate
     const body = (zc) => rgb(mixc(mixc([16, 12, 16], [54, 44, 40], c01(p * 2.2)), haze, fogOf(zc) * .9));
     const rimC = (zc) => rgb(mixc([255, 190, 120], sunC, sunI), (.55 * c01(1 - zc / 120) * (lampI * .6 + sunI * .8)).toFixed(3));
-    CROWD.forEach((o) => {
-      const rise = seg(p, .15 + o.d * .07, .19 + o.d * .07), go = ease.io(seg(p, .19 + o.d * .09, .33 + o.d * .09));
-      if (go >= 1) return;
-      const sway = Math.sin(t * .7 + o.ph) * .05 * (1 - rise);
-      const x = mix(o.x + sway, GATE[0] + 1.5, go), z = mix(o.z, o.gz, go), a = 1 - seg(go, .85, 1), zc = depth(x, .8, z);
+    people.forEach(({ o, go, rise, x, z, a }) => {
+      const zc = depth(x, .8, z);
       items.push([zc, () => {
         if (!pj(x, 0, z)) return; const s = PS * o.hs; if (s * 1.8 < .8) return;
-        const pa = new Path2D(), walk = go > 0, ph = o.ph + p * 260;
-        if (walk) shape(pa, s * 1.8 < 14 ? MANS : (ph * .5 | 0) & 1 ? MAN2 : MAN, PX, PY - Math.abs(Math.sin(ph * Math.PI * .5)) * .04 * s, s, -1, .08);
-        else if (rise < .5) shape(pa, SEATB, PX, PY, s, 1, 0, 1 + rise * .7);
-        else shape(pa, MANB, PX, PY, s, 1, 0, mix(.78, 1, (rise - .5) * 2));
-        g.globalAlpha = a;
-        if (s * 1.8 > 16) { g.save(); g.translate(0, -Math.min(2, s * .03)); g.fillStyle = rimC(zc); g.fill(pa); g.restore(); }
-        g.fillStyle = body(zc); g.fill(pa); g.globalAlpha = 1;
+        const ph = o.ph + p * 260;
+        if (nk < 1) {
+          const pa = new Path2D();
+          if (go > 0) shape(pa, s * 1.8 < 14 ? MANS : (ph * .5 | 0) & 1 ? MAN2 : MAN, PX, PY - Math.abs(Math.sin(ph * Math.PI * .5)) * .04 * s, s, -1, .08);
+          else shape(pa, MANB, PX, PY, s, 1);
+          g.globalAlpha = a;
+          if (s * 1.8 > 16) { g.save(); g.translate(0, -Math.min(2, s * .03)); g.fillStyle = rimC(zc); g.fill(pa); g.restore(); }
+          g.fillStyle = body(zc); g.fill(pa); g.globalAlpha = 1;
+        }
+        if (nk > 0 && PX > -s && PX < W + s) nearMan(g, o, s, rise, go, ph, a * nk * c01((zc - .8) * mix(4, 1, rise)), Math.min(1, warmAt(x, z) * lampI));
       }]);
     });
     // the column on the road: out of the gate, through the town, south-east into the sunrise
@@ -404,6 +699,7 @@
       for (const [x, z, zc, y, r] of dusty) { if (!pj(x, y, z)) continue; const rr = Math.min(300, r * PS * (1 + zc / 1400)); g.globalAlpha = dA * .13 * (1 - fogOf(zc) * .4); g.drawImage(DUST, PX - rr * 1.8, PY - rr, rr * 3.6, rr * 2); }
       g.globalAlpha = 1;
     }
+    if (nk > 0) { g.globalCompositeOperation = 'overlay'; g.globalAlpha = .075 * nk; g.fillStyle = PAT; g.fillRect(0, 0, W, H); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
     // haze on the horizon, and a vignette
     q = g.createLinearGradient(0, yH - H * .06, 0, yH + H * .1);
     q.addColorStop(0, rgb(haze, 0)); q.addColorStop(.45, rgb(mixc(haze, hor, .5), .35 * c01((EY - 4) / 30))); q.addColorStop(1, rgb(haze, 0));
@@ -609,7 +905,7 @@
       fit(cv);
       const W = cv.clientWidth, H = cv.clientHeight;
       if (W < 2 || H < 2) return;
-      if (!DUST) { DUST = blob(64, [222, 196, 156]); SMOKE = blob(64, [160, 152, 150]); GLOW = blob(64, [255, 240, 220]); WARM = blob(64, [255, 176, 96]); }
+      if (!DUST) { DUST = blob(64, [222, 196, 156]); SMOKE = blob(64, [160, 152, 150]); WARM = blob(64, [255, 176, 96]); }
       const g = st.g, d = cv.width / W, wide = W >= 820;
       g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
       const cut = .565;
