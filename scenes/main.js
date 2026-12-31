@@ -193,67 +193,6 @@ const f4 = (v) => v.toFixed(4);
   stagger('.lt-to', .3, .62);
 })();
 
-// The Imams: a hero name per Imam on one side, the chain on the other, and «the book and the weapon»
-// travelling down it. Years and resting places as al-Kafi / al-Irshad give them.
-const IMAMS = [ // name, title, when he passed (al-Kafi), age, resting place
-  ['عليّ بن أبي طالب', 'أمير المؤمنين', '٢١ رمضان ٤٠ هـ', 'ثلاث وستين سنة', 'الغريّ، النجف'],
-  ['الحسن بن عليّ', 'المجتبى', 'آخر صفر ٤٩ هـ', 'سبع وأربعين سنة وأشهر', 'البقيع، المدينة'],
-  ['الحسين بن عليّ', 'سيّد الشهداء', '١٠ محرّم ٦١ هـ', 'سبع وخمسين سنة وأشهر', 'كربلاء'],
-  ['عليّ بن الحسين', 'زين العابدين، السجّاد', '٩٥ هـ', 'سبع وخمسين سنة', 'البقيع، المدينة'],
-  ['محمد بن عليّ', 'الباقر', '١١٤ هـ', 'سبع وخمسين سنة', 'البقيع، المدينة'],
-  ['جعفر بن محمد', 'الصادق', 'شوّال ١٤٨ هـ', 'خمس وستين سنة', 'البقيع، المدينة'],
-  ['موسى بن جعفر', 'الكاظم', '٦ رجب ١٨٣ هـ', 'أربع أو خمس وخمسين سنة', 'مقابر قريش، بغداد'],
-  ['عليّ بن موسى', 'الرضا', 'صفر ٢٠٣ هـ', 'خمس وخمسين سنة', 'طوس، سناباد'],
-  ['محمد بن عليّ', 'الجواد', 'آخر ذي القعدة ٢٢٠ هـ', 'خمس وعشرين سنة', 'مقابر قريش، عند جدّه موسى'],
-  ['عليّ بن محمد', 'الهادي', '٢٦ جمادى الآخرة ٢٥٤ هـ', 'إحدى وأربعين سنة ونصف', 'سُرّ من رأى، في داره'],
-  ['الحسن بن عليّ', 'العسكري', '٨ ربيع الأوّل ٢٦٠ هـ', 'ثمان وعشرين سنة', 'سُرّ من رأى، بجنب أبيه'],
-  ['محمد بن الحسن', 'المهديّ المنتظر، عجّل الله فرجه', 'وُلد للنصف من شعبان ٢٥٥ هـ', '', '«وله قبل قيامه غيبتان»'],
-];
-(() => {
-  const chain = $('#ln-chain'), hero = $('#ln-hero'), token = $('#ln-token');
-  if (!chain) return;
-  const N = IMAMS.length, at = (i) => .05 + i * .072, narrow = innerWidth <= 640, rowH = narrow ? 4.6 : 6.2, top0 = narrow ? 40 : 12;
-  IMAMS.forEach(([nm, tl, yr, age, pl], i) => {
-    const a = at(i), b = i < N - 1 ? at(i + 1) : 1.2;
-    const li = el('li', i === N - 1 ? 'ln-last' : '');
-    li.innerHTML = `<b data-tr>${arNum(i + 1)}</b><span class="ln-nm" data-tr>${nm}</span><span class="ln-dt" data-tr>${i === N - 1 ? '٢٥٥ هـ' : yr.replace(/^.* (?=\S+ هـ$)/, '')}، ${pl.split('،')[0].replace('«وله قبل قيامه غيبتان»', 'الغيبة')}</span>`;
-    li.dataset.fx = `o .3 1 ${f4(a - .01)} ${f4(a + .01)} | o 1 .62 ${f4(b - .01)} ${f4(b + .01)}`;
-    li.lastChild.dataset.fx = `o 0 1 ${f4(a)} ${f4(a + .02)}`;
-    chain.append(li);
-    const h = el('div', 'ln-h');
-    h.innerHTML = `<p class="ln-hn">${nm}</p><p class="ln-ht">${tl}</p><p class="ln-hd">${i === N - 1 ? yr : `مضى ${yr}، عن ${age}`}</p><p class="ln-hp">${pl}</p>`;
-    h.dataset.fx = `o 0 1 ${f4(a - .012)} ${f4(a + .012)} | y 3vh 0vh ${f4(a - .012)} ${f4(a + .02)} out${i < N - 1 ? ` | o 1 0 ${f4(b - .02)} ${f4(b - .004)}` : ''}`;
-    hero.append(h);
-  });
-  // an emblem for each Imam travels down the chain beside his name
-  const EMB = [
-    ['ذو الفقار', '<path class="ef" d="M52 12 C 46 30, 32 42, 10 48 L 17 42 L 6 45 C 28 38, 42 26, 48 10 Z"/><path d="M47 9 L56 17 M52 13 L59 6"/>'],
-    ['الصلح', '<path d="M14 16 H46 a6 6 0 0 1 0 12 H18 a6 6 0 0 0 0 12 H50"/><path d="M20 22 H40 M22 34 H44"/><circle class="ef" cx="44" cy="47" r="6"/>'],
-    ['راية كربلاء', '<path d="M18 58 V6"/><path class="ef-red" d="M18 8 C 30 4, 38 14, 52 10 V30 C 38 34, 30 24, 18 28 Z"/>'],
-    ['المحراب', '<path d="M14 56 V30 C14 16, 32 6, 32 6 C32 6, 50 16, 50 30 V56"/><path d="M22 56 V34 C22 24, 32 16, 32 16 C32 16, 42 24, 42 34 V56"/><path d="M10 56 H54"/>'],
-    ['باقر العلم', '<path class="ef" d="M8 46 C 20 40, 28 42, 32 48 C 36 42, 44 40, 56 46 V26 C 44 20, 36 22, 32 28 C 28 22, 20 20, 8 26 Z"/><path d="M32 28 V48 M32 20 V6 M25 18 L20 8 M39 18 L44 8"/>'],
-    ['سراج العلم', '<path class="ef" d="M8 44 C 12 52, 38 52, 44 44 L 56 40 L 44 37 C 38 31, 14 31, 8 44 Z"/><path class="ef-fire" d="M54 35 C 51 28, 58 24, 56 16 C 63 24, 61 31, 57 35 Z"/>'],
-    ['السجن', '<rect x="14" y="10" width="36" height="44" rx="3"/><path d="M23 10 V54 M32 10 V54 M41 10 V54 M14 32 H50"/>'],
-    ['طوس', '<path d="M10 56 H54 M18 56 V42 H46 V56"/><path class="ef" d="M20 42 C 17 28, 30 22, 32 12 C 34 22, 47 28, 44 42 Z"/><path d="M32 12 V5"/>'],
-    ['الجود', '<path d="M18 46 C 12 40, 12 30, 18 28 V18 a3 3 0 0 1 6 0 V28 V14 a3 3 0 0 1 6 0 V28 V16 a3 3 0 0 1 6 0 V30 L 39 25 a3 3 0 0 1 5 3 L 39 42 C 35 50, 25 52, 18 46 Z"/><circle class="ef" cx="46" cy="12" r="5"/>'],
-    ['ملويّة سامرّاء', '<path d="M18 56 H46 L42 44 H22 Z M24 44 L27 32 H37 L40 44 M28 32 L30 20 H34 L36 32 M30 20 L31 10 H33 L34 20"/><path d="M32 10 V5"/>'],
-    ['العسكر', '<path d="M22 56 L26 22 H38 L42 56 Z"/><path d="M22 22 H42 V15 H22 Z M24 15 V10 M32 15 V10 M40 15 V10"/><rect class="ef" x="29" y="30" width="6" height="8"/>'],
-    ['الفجر المنتظر', '<path d="M6 46 H58"/><path class="ef" d="M17 46 A15 15 0 0 1 47 46 Z"/><path d="M32 24 V14 M19 31 L12 24 M45 31 L52 24"/>'],
-  ];
-  EMB.forEach(([lb, ic], i) => {
-    const a = at(i), b = i < N - 1 ? at(i + 1) : 1.2;
-    const em = el('span', 'em');
-    em.innerHTML = `<svg viewBox="0 0 64 64">${ic}</svg><b data-tr>${lb}</b>`;
-    em.dataset.fx = `o 0 1 ${f4(a - .02)} ${f4(a)}${i < N - 1 ? ` | o 1 0 ${f4(b - .03)} ${f4(b - .015)}` : ''}`;
-    token.append(em);
-  });
-  // the emblem steps from row to row (vh), arriving at each Imam's window
-  const tracks = [];
-  for (let i = 1; i < N; i++) tracks.push(`y ${f4((i - 1) * rowH)}vh ${f4(i * rowH)}vh ${f4(at(i) - .03)} ${f4(at(i) - .005)} io`);
-  token.style.top = `${top0}vh`;
-  token.dataset.fx = tracks.join(' | ');
-})();
-
 // His children: a constellation around his light, group by group under each mother; at the end the six who
 // fell with al-Husayn travel down to Karbala.
 const KIN = [ // mother, children, note, martyrs at Karbala (indexes), verified details [text, source]
@@ -532,56 +471,6 @@ S.shrine = {
       }
       c.globalAlpha = 1;
     }
-  },
-};
-
-// The scenery behind each Imam's name: the place and the life, painted in a few silhouettes.
-const SCENERY = (() => {
-  const sky = (c, W, H, cols) => { const g = c.createLinearGradient(0, 0, 0, H * .78); cols.forEach((k, i) => g.addColorStop(i / (cols.length - 1), k)); c.fillStyle = g; c.fillRect(0, 0, W, H); };
-  const stars = (c, W, H, n, seed, a) => { const r = rng(seed); for (let i = 0; i < n; i++) { const m = r(); c.fillStyle = `rgba(240,232,210,${(a * (.25 + .75 * m)).toFixed(3)})`; c.fillRect(r() * W, r() * H * .6, 1 + m * 1.6, 1 + m * 1.6); } };
-  const ground = (c, W, H, y, col) => { c.fillStyle = col; c.fillRect(0, y, W, H - y); };
-  const hills = (c, W, y, amp, col, seed) => { const r = rng(seed); c.fillStyle = col; c.beginPath(); c.moveTo(0, y + amp * 2); let v = 0; for (let i = 0; i <= 30; i++) { v = v * .7 + (r() - .5) * amp; c.lineTo(i / 30 * W, y - Math.abs(v) - amp * .3 * Math.sin(i * .5)); } c.lineTo(W, y + amp * 2); c.closePath(); c.fill(); };
-  const palm = (c, x, y, h, col) => { c.strokeStyle = col; c.lineWidth = h * .035; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + h * .08, y - h * .5, x + h * .04, y - h); c.stroke(); c.fillStyle = col; for (let k = 0; k < 7; k++) { const a = -Math.PI / 2 + (k - 3) * .5; c.beginPath(); c.moveTo(x + h * .04, y - h); c.quadraticCurveTo(x + h * .04 + Math.cos(a) * h * .3, y - h + Math.sin(a) * h * .3 - h * .05, x + h * .04 + Math.cos(a) * h * .45, y - h + Math.sin(a) * h * .45 + h * .12); c.quadraticCurveTo(x + h * .04 + Math.cos(a) * h * .25, y - h + Math.sin(a) * h * .2, x + h * .04, y - h + h * .02); c.fill(); } };
-  const dome = (c, x, y, w, col) => { c.fillStyle = col; c.fillRect(x - w * .42, y - w * .25, w * .84, w * .25); c.beginPath(); c.moveTo(x - w * .42, y - w * .25); c.bezierCurveTo(x - w * .6, y - w * .55, x - w * .45, y - w * .9, x, y - w * 1.15); c.bezierCurveTo(x + w * .45, y - w * .9, x + w * .6, y - w * .55, x + w * .42, y - w * .25); c.closePath(); c.fill(); c.fillRect(x - 1, y - w * 1.32, 2, w * .2); };
-  const minaret = (c, x, y, h, w, col) => { c.fillStyle = col; c.fillRect(x - w / 2, y - h, w, h); c.fillRect(x - w, y - h * .78, w * 2, h * .04); c.beginPath(); c.moveTo(x - w * .6, y - h); c.quadraticCurveTo(x, y - h * 1.12, x + w * .6, y - h); c.fill(); };
-  const gold = (c, x0, x1) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#7a5718'); g.addColorStop(.4, '#f7df8e'); g.addColorStop(1, '#8a6320'); return g; };
-  const glow = (c, x, y, r, col, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col.replace('A', a)); g.addColorStop(1, col.replace('A', 0)); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
-  const river = (c, W, y, h, top, bot) => { const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, top); g.addColorStop(1, bot); c.fillStyle = g; c.fillRect(0, y, W, h); c.strokeStyle = 'rgba(255,240,210,.12)'; c.lineWidth = 1; for (let k = 0; k < 14; k++) { const yy = y + (k + .5) / 14 * h, x0 = ((k * 137) % 100) / 100 * W; c.beginPath(); c.moveTo(x0, yy); c.lineTo(x0 + W * .12, yy); c.stroke(); } };
-  const arcade = (c, x0, x1, y, h, col, holeCol, n) => { c.fillStyle = col; c.fillRect(x0, y - h, x1 - x0, h); const w = (x1 - x0) / n; c.fillStyle = holeCol; for (let k = 0; k < n; k++) { const x = x0 + k * w + w * .2, ww = w * .6; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - h * .55); c.quadraticCurveTo(x + ww / 2, y - h * .9, x + ww, y - h * .55); c.lineTo(x + ww, y); c.closePath(); c.fill(); } };
-  // each painter draws one Imam's place; u = H / 100
-  return [
-    (c, W, H, u) => { sky(c, W, H, ['#04060d', '#0f1628', '#1d2338']); stars(c, W, H, 220, 1, .9); ground(c, W, H, H * .74, '#120f0a'); const x = W * .3, y = H * .74; glow(c, x, y - 12 * u, 40 * u, 'rgba(243,217,143,A)', .35); dome(c, x, y, 14 * u, gold(c, x - 9 * u, x + 9 * u)); minaret(c, x - 12 * u, y, 22 * u, 1.6 * u, gold(c, x - 14 * u, x - 10 * u)); minaret(c, x + 12 * u, y, 22 * u, 1.6 * u, gold(c, x + 10 * u, x + 14 * u)); c.fillStyle = '#0b0906'; c.fillRect(x - 30 * u, y - 4 * u, 60 * u, 4 * u); },
-    (c, W, H, u) => { sky(c, W, H, ['#1b1830', '#5a3a48', '#c07a50']); hills(c, W, H * .7, 3 * u, '#2a1d1e', 3); ground(c, W, H, H * .74, '#1b1412'); dome(c, W * .62, H * .72, 6 * u, '#2f6b52'); for (let k = 0; k < 7; k++) palm(c, W * (.05 + k * .13), H * .76, (14 + (k % 3) * 4) * u, '#120c0a'); c.fillStyle = '#2a201a'; c.fillRect(0, H * .74, W, 1.6 * u); for (let k = 0; k < 26; k++) { c.fillStyle = '#3a2d24'; c.fillRect(W * (.08 + k * .033), H * (.77 + (k % 3) * .02), 1.2 * u, 2.2 * u); } },
-    (c, W, H, u) => { sky(c, W, H, ['#2a0806', '#7a1c12', '#d0512c', '#eaa25a']); glow(c, W * .35, H * .66, 30 * u, 'rgba(255,190,120,A)', .55); ground(c, W, H, H * .72, '#2a120c'); river(c, W, H * .72, 7 * u, '#3a2a3a', '#1a1220'); for (let k = 0; k < 6; k++) palm(c, W * (.04 + k * .17), H * .72, (16 + (k % 2) * 6) * u, '#1a0806'); c.fillStyle = '#1a0806'; for (let k = 0; k < 6; k++) { const x = W * (.12 + k * .1), y = H * .86; c.beginPath(); c.moveTo(x - 4 * u, y); c.lineTo(x, y - 6 * u); c.lineTo(x + 4 * u, y); c.closePath(); c.fill(); } c.strokeStyle = '#1a0806'; c.lineWidth = .5 * u; c.beginPath(); c.moveTo(W * .5, H * .86); c.lineTo(W * .5, H * .66); c.stroke(); c.fillStyle = '#5e1712'; c.beginPath(); c.moveTo(W * .5, H * .66); c.quadraticCurveTo(W * .53, H * .65, W * .56, H * .665); c.lineTo(W * .56, H * .7); c.quadraticCurveTo(W * .53, H * .69, W * .5, H * .7); c.fill(); },
-    (c, W, H, u) => { sky(c, W, H, ['#03040a', '#0a0d1a', '#141826']); stars(c, W, H, 320, 4, 1); ground(c, W, H, H * .76, '#0a0908'); const x = W * .32, y = H * .76; c.fillStyle = '#16120c'; c.fillRect(x - 18 * u, y - 34 * u, 36 * u, 34 * u); c.fillStyle = '#2b2112'; c.beginPath(); c.moveTo(x - 9 * u, y); c.lineTo(x - 9 * u, y - 18 * u); c.quadraticCurveTo(x, y - 30 * u, x + 9 * u, y - 18 * u); c.lineTo(x + 9 * u, y); c.closePath(); c.fill(); glow(c, x, y - 14 * u, 16 * u, 'rgba(243,217,143,A)', .45); c.fillStyle = '#f3d98f'; c.beginPath(); c.arc(x, y - 22 * u, .8 * u, 0, TAU); c.fill(); },
-    (c, W, H, u) => { sky(c, W, H, ['#8fa3b4', '#cdd5d2', '#efe2c2']); ground(c, W, H, H * .76, '#b9a37c'); for (let k = 0; k < 10; k++) { c.fillStyle = 'rgba(255,248,225,.16)'; c.beginPath(); c.moveTo(W * .3, H * .6); c.lineTo(W * (.3 + (k - 4.5) * .07), 0); c.lineTo(W * (.3 + (k - 4.2) * .07), 0); c.closePath(); c.fill(); } arcade(c, W * .02, W * .7, H * .76, 16 * u, '#a48c63', '#5a4a33', 9); glow(c, W * .3, H * .6, 14 * u, 'rgba(255,250,230,A)', .7); },
-    (c, W, H, u) => { sky(c, W, H, ['#05060c', '#11131c', '#1e1a18']); ground(c, W, H, H * .78, '#0c0a08'); arcade(c, 0, W * .8, H * .78, 26 * u, '#1d1812', '#2e2416', 10); const r = rng(9); for (let k = 0; k < 60; k++) { const x = r() * W * .78, y = H * (.64 + r() * .12); glow(c, x, y, 1.3 * u, 'rgba(243,217,143,A)', .75); } },
-    (c, W, H, u) => { c.fillStyle = '#0f0e0d'; c.fillRect(0, 0, W, H); for (let yy = 0; yy < H; yy += 6 * u) for (let xx = (yy / (6 * u)) % 2 ? 0 : -6 * u; xx < W; xx += 12 * u) { c.fillStyle = `rgba(60,52,44,${.35 + ((xx * 7 + yy * 3) % 10) / 40})`; c.fillRect(xx + .4 * u, yy + .4 * u, 11.2 * u, 5.2 * u); } const wx = W * .26, wy = H * .18, ww = 14 * u, wh = 10 * u; c.fillStyle = '#1b2a40'; c.fillRect(wx, wy, ww, wh); c.fillStyle = 'rgba(200,215,235,.10)'; c.beginPath(); c.moveTo(wx, wy); c.lineTo(wx + ww, wy); c.lineTo(wx + ww + 40 * u, H); c.lineTo(wx + 12 * u, H); c.closePath(); c.fill(); c.fillStyle = '#e8eef6'; c.beginPath(); c.arc(wx + ww * .7, wy + wh * .35, 1.6 * u, 0, TAU); c.fill(); c.fillStyle = '#0a0908'; for (let k = 1; k < 4; k++) c.fillRect(wx + k * ww / 4 - .4 * u, wy, .8 * u, wh); },
-    (c, W, H, u) => { sky(c, W, H, ['#3a3f5e', '#b28aa0', '#f0c9a8']); const r = rng(5); c.fillStyle = '#4c5470'; c.beginPath(); c.moveTo(0, H * .7); for (let i = 0; i <= 12; i++) c.lineTo(i / 12 * W, H * (.42 + r() * .16)); c.lineTo(W, H * .7); c.closePath(); c.fill(); c.fillStyle = 'rgba(245,245,250,.6)'; ground(c, W, H, H * .72, '#2e3040'); const x = W * .34, y = H * .72; glow(c, x, y - 8 * u, 26 * u, 'rgba(243,217,143,A)', .4); dome(c, x, y, 9 * u, gold(c, x - 6 * u, x + 6 * u)); },
-    (c, W, H, u) => { sky(c, W, H, ['#0d2a33', '#2f5c63', '#c79a6a']); ground(c, W, H, H * .7, '#14120e'); river(c, W, H * .7, 12 * u, '#3b5a5e', '#10222a'); const x = W * .3, y = H * .7; [-1, 1].forEach((sd) => { dome(c, x + sd * 6 * u, y, 7 * u, gold(c, x + sd * 6 * u - 5 * u, x + sd * 6 * u + 5 * u)); minaret(c, x + sd * 16 * u, y, 18 * u, 1.3 * u, gold(c, x + sd * 16 * u - 2 * u, x + sd * 16 * u + 2 * u)); }); for (let k = 0; k < 4; k++) palm(c, W * (.55 + k * .1), H * .7, 14 * u, '#0c0a08'); },
-    (c, W, H, u) => { sky(c, W, H, ['#3b2410', '#b5622c', '#f0b26a']); ground(c, W, H, H * .78, '#2a1a0e'); const x = W * .16, y = H * .78, h = 30 * u; c.fillStyle = '#1e130a'; c.beginPath(); c.moveTo(x - 12 * u, y); c.lineTo(x - 3 * u, y - h); c.lineTo(x + 3 * u, y - h); c.lineTo(x + 12 * u, y); c.closePath(); c.fill(); c.strokeStyle = 'rgba(240,178,106,.5)'; c.lineWidth = .5 * u; for (let k = 0; k < 7; k++) { const t0 = k / 7, t1 = (k + .5) / 7; c.beginPath(); c.moveTo(x - 12 * u * (1 - t0) - 3 * u * t0, y - h * t0); c.lineTo(x + 12 * u * (1 - t1) + 3 * u * t1, y - h * t1); c.stroke(); } },
-    (c, W, H, u) => { sky(c, W, H, ['#05060a', '#101320', '#1c1a1e']); stars(c, W, H, 160, 11, .7); ground(c, W, H, H * .76, '#0d0b09'); c.fillStyle = '#1a1612'; c.fillRect(0, H * .66, W * .8, 10 * u); for (let k = 0; k < 6; k++) { const x = W * (.05 + k * .14); c.fillRect(x - 2.5 * u, H * .56, 5 * u, 20 * u); for (let q = -1; q <= 1; q++) c.fillRect(x + q * 2 * u - .6 * u, H * .545, 1.2 * u, 1.5 * u); glow(c, x, H * .58, 5 * u, 'rgba(240,150,70,A)', .7); } },
-    (c, W, H, u) => { sky(c, W, H, ['#050816', '#14204a', '#3b4f7a', '#9fb5c9']); stars(c, W, H, 200, 12, .8); glow(c, W * .34, H * .76, 60 * u, 'rgba(200,230,215,A)', .35); ground(c, W, H, H * .76, '#0b1018'); c.fillStyle = '#f2f4ea'; c.beginPath(); c.arc(W * .5, H * .2, 3 * u, 0, TAU); c.fill(); c.fillStyle = '#14204a'; c.beginPath(); c.arc(W * .5 + 1.2 * u, H * .2 - .6 * u, 2.7 * u, 0, TAU); c.fill(); },
-  ];
-})();
-S.line = {
-  init(host, st) { st.cv = host.querySelector('canvas'); st.cache = []; },
-  frame(p, t, host, st) {
-    const cv = st.cv;
-    if (fit(cv, .6) || !st.cache.length) {
-      st.cache = SCENERY.map((paint) => { const o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height; const c = o.getContext('2d'); paint(c, o.width, o.height, o.height / 100);
-        const f = c.createLinearGradient(o.width * (innerWidth <= 640 ? .2 : .45), 0, o.width * .8, 0); f.addColorStop(0, 'rgba(13,14,11,0)'); f.addColorStop(1, 'rgba(13,14,11,.92)'); c.fillStyle = f; c.fillRect(0, 0, o.width, o.height);
-        return o; });
-    }
-    const c = cv.getContext('2d');
-    const N = SCENERY.length, at = (i) => .05 + i * .072;
-    let i = 0; while (i < N - 1 && p >= at(i + 1) - .02) i++;
-    const k = i > 0 ? smooth(seg(p, at(i) - .02, at(i) + .004)) : 1;
-    c.globalAlpha = 1;
-    c.drawImage(st.cache[Math.max(0, i - 1)], 0, 0);
-    if (k < 1) c.globalAlpha = k;
-    c.drawImage(st.cache[i], 0, 0);
-    c.globalAlpha = 1;
   },
 };
 

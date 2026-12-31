@@ -3,7 +3,7 @@
 .minbar .stage { background: #070912; }
 .minbar .mb-col { top: 9vh; max-width: min(100%, 31rem); }
 .minbar .mb-col::before {
-  content: ""; position: absolute; z-index: -1; inset: -40vh -4vw -30vh -12vw; pointer-events: none;
+  content: ""; position: absolute; z-index: -1; inset: -40vh -4vw -16vh -8vw; pointer-events: none;
   background: radial-gradient(closest-side, rgba(6, 8, 16, .62), rgba(6, 8, 16, .3) 60%, rgba(6, 8, 16, 0));
 }
 .minbar .kick { color: var(--green-hi); }

@@ -1,11 +1,7 @@
-/* التشييع: the words keep to a right-hand column over a soft scrim; the street before the mosque, the bier, the armed
-   men and the road to al-Baqi' take the left and centre. On phones the words sit on top over a scrim, the action below. */
+/* التشييع: the words keep to a right-hand column; the court before the mosque, the bier, the armed men and the road to
+   al-Baqi' take the left and centre. On phones the words sit on top, the action below. The canvas darkens behind the words. */
 .janaza .stage { background: #6f7f92; }
 .janaza .jz-col { top: 8vh; max-width: min(100%, 31rem); }
-.janaza .jz-col::before {
-  content: ""; position: absolute; z-index: -1; inset: -30vh -4vw -24vh -12vw; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(12, 14, 26, .62), rgba(12, 14, 26, .34) 58%, rgba(12, 14, 26, 0));
-}
 .janaza .cap { font-size: clamp(1.08rem, .9vw + .68rem, 1.42rem); text-shadow: 0 1px 3px rgba(4, 6, 16, .95), 0 2px 22px rgba(4, 6, 16, .9); }
 .janaza .qt { font-size: clamp(1.3rem, 1.5vw + .6rem, 2.1rem); max-width: 22ch; text-shadow: 0 1px 3px rgba(4, 6, 16, .95), 0 2px 24px rgba(4, 6, 16, .9); }
 .janaza .jz-say { font-family: var(--f-naskh); font-weight: 700; font-size: clamp(1.12rem, 1vw + .62rem, 1.5rem); line-height: 1.85; max-width: 36ch; }
@@ -13,11 +9,9 @@
 .janaza .qt + .cap, .janaza .cap + .qt, .janaza .cap + .cap { margin-top: .45em; }
 @media (max-width: 640px) {
   .janaza .jz-col { top: 6vh; left: 0; right: 0; max-width: 100%; }
-  .janaza .jz-col::before { inset: -10vh 0 -14vh; background: linear-gradient(to bottom, rgba(12, 14, 26, .88) 60%, rgba(12, 14, 26, 0)); }
   .janaza .cap { font-size: 1rem; line-height: 1.8; }
   .janaza .jz-say { font-size: 1.02rem; line-height: 1.75; }
   .janaza .qt { font-size: 1.22rem; line-height: 1.6; max-width: none; }
 }
-/* Reduced motion: the stacked words keep to the right, each caption on its own (the scrims would darken the one above) */
+/* Reduced motion: the stacked words keep to the right, each caption on its own */
 @media (min-width: 641px) { :root:not(.fx-on) .janaza .ov { margin: 0 max(4vw, var(--gut-r)) 0 auto; } }
-:root:not(.fx-on) .janaza .jz-col::before { display: none; }
